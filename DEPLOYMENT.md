@@ -10,11 +10,18 @@
 ## 1. Backend → Render (manual, ~5 min)
 
 1. Push this repo to GitHub (or use Render's "Deploy from repo root" with the folder).
-2. In Render dashboard → **New → Blueprint** and point it at `render.yaml`, **or** create a Web Service manually:
-   - Runtime: **Python 3**
-   - Root Directory: `backend`
+2. In Render dashboard → **New → Blueprint** and point it at `render.yaml`, **or** create a Web Service manually. Two supported configurations:
+
+   **Option A — Root Directory `backend/`** (what `render.yaml` uses):
    - Build Command: `pip install -r requirements.txt`
    - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+   **Option B — Root Directory = repository root** (e.g. service `twiggy-genie-backend`):
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+   - The root `main.py` re-exports the app from `backend/app/main.py`.
+   - Do NOT use `uvicorn app.main:app` from the repo root — the `app` package only exists under `backend/`.
+
    - Health Check Path: `/health`
 3. Environment variables (Render → Environment):
    - `GROQ_API_KEY` = your Groq key (already in root `.env`, copy it here)
