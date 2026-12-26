@@ -47,6 +47,16 @@ def _dish_out(d: dict) -> dict:
 # Meta / health
 # --------------------------------------------------------------------------
 
+@app.get("/", tags=["meta"])
+def root():
+    return {
+        "service": "Twiggy Genie API",
+        "version": app.version,
+        "health": "/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/health", tags=["meta"])
 def health():
     return {"status": "ok", "environment": config.ENVIRONMENT}
