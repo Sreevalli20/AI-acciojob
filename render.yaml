@@ -1,0 +1,20 @@
+# Render deployment blueprint — backend lives in backend/
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+    # Dataset files (restaurants.json, dishes.json, intents.json) are read
+    # from the repo root: DATA_DIR defaults to <repo_root> = parent of backend/.
