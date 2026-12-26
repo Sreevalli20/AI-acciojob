@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
 import { api } from '../api';
 import { useStore } from '../context/StoreContext';
 import DishCard from '../components/DishCard';
@@ -118,7 +119,11 @@ export default function Assistant() {
             )}
             {messages.map((m, i) => (
               <div key={i} className={`msg ${m.role}`}>
-                <div className="bubble">{m.text}</div>
+                <div className={`bubble ${m.role === 'genie' ? 'md' : ''}`}>
+                  {m.role === 'genie'
+                    ? <ReactMarkdown>{m.text ?? ''}</ReactMarkdown>
+                    : m.text}
+                </div>
                 {m.data && <ResultCard data={m.data} onConfirm={confirmOrder} onAdd={addToCart} busy={busy} />}
               </div>
             ))}
